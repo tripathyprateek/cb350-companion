@@ -1,0 +1,40 @@
+{
+  "name": "CB350 Companion Source",
+  "subtitle": "Privacy-first iOS ride logger for Honda CB350 / H'ness / CB350RS",
+  "description": "Official SideStore and AltStore source for CB350 Companion unsigned iOS builds. Local on-device storage, read-only HONDA BTU Bluetooth default, and zero accounts.",
+  "identifier": "com.cb350companion.source",
+  "sourceURL": "https://tripathyprateek.github.io/cb350-companion/apps.json",
+  "website": "https://tripathyprateek.github.io/cb350-companion/",
+  "tintColor": "#FA114F",
+  "apps": [
+    {
+      "name": "CB350 Companion",
+      "bundleIdentifier": "com.cb350companion.cb350companion",
+      "developerName": "CB350 Companion",
+      "subtitle": "Auto ride logger & fuel analytics for HONDA BTU",
+      "iconURL": "https://tripathyprateek.github.io/cb350-companion/app-icon.png",
+      "localizedDescription": "Automatic Ignition-ON GPS ride tracking, Apple Fitness-style rings, parked-bike finder, price-first fuel & mileage analytics, Apple Maps default with optional in-app Google Maps SDK key, ride posters, JSON backup & restore, and opt-in experimental handlebar switches.",
+      "tintColor": "#FA114F",
+      "category": "navigation",
+      "versions": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-22",
+          "localizedDescription": "CB350 Companion v2.0.0: Read-only HONDA BTU auto ride tracking, Apple Fitness rings, price-first fuel & mileage analytics, Apple Maps default with optional in-app Google Maps SDK key, backup/restore, and opt-in experimental handlebar switch support.",
+          "downloadURL": "https://github.com/tripathyprateek/cb350-companion/releases/download/v2.0.0/CB350Companion-v2.0.0.ipa",
+          "size": 12296742,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Connects in read-only mode to your Honda CB350 (HONDA BTU) to automatically start and stop ride logging on Ignition ON/OFF.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Records your full ride route, speed, and parked-bike pin in the background when your motorcycle connects.",
+          "NSLocationWhenInUseUsageDescription": "Records ride routes, speed, distance, and parked-bike coordinates.",
+          "NSMotionUsageDescription": "Uses the iPhone barometer to smooth elevation gain and loss during rides."
+        }
+      }
+    }
+  ]
+}

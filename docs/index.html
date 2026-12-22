@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CB350 Companion for iPhone</title>
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <meta name="description" content="Privacy-first iOS 17+ ride logger, fuel analytics tracker, and parked-bike finder for Honda CB350, H'ness CB350, and CB350RS." />
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #1C1C1E;
+      --card-elevated: #2C2C2E;
+      --text: #FFFFFF;
+      --muted: #A1A1A6;
+      --border: rgba(255, 255, 255, 0.12);
+      --move: #FA114F;
+      --exercise: #A6FF00;
+      --stand: #00F5EA;
+      --btn-secondary-bg: #2C2C2E;
+      --btn-secondary-text: #FFFFFF;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --badge-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F2F2F7;
+        --card: #FFFFFF;
+        --card-elevated: #F7F7FA;
+        --text: #111111;
+        --muted: #5C5C63;
+        --border: rgba(0, 0, 0, 0.09);
+        --move: #E00B45;
+        --exercise: #4E9A00;
+        --stand: #008B86;
+        --btn-secondary-bg: #E5E5EA;
+        --btn-secondary-text: #111111;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --badge-bg: rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(980px, 92%);
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rings {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .ring-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+    }
+
+    .ring-move { background: var(--move); }
+    .ring-exercise { background: var(--exercise); }
+    .ring-stand { background: var(--stand); }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 6px 0 12px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      max-width: 660px;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.96rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-primary {
+      background: #FA114F;
+      color: #FFFFFF;
+    }
+
+    .btn-alt {
+      background: #00A9A2;
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--border);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--badge-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    section {
+      margin-top: 36px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .accent-move { color: var(--move); }
+    .accent-exercise { color: var(--exercise); }
+    .accent-stand { color: var(--stand); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      background: var(--badge-bg);
+    }
+
+    .limitations {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .limitations li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .limitations li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--move);
+    }
+
+    .limitations strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--badge-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 20px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="rings">
+        <span class="ring-dot ring-move"></span>
+        <span class="ring-dot ring-exercise"></span>
+        <span class="ring-dot ring-stand"></span>
+        <span class="eyebrow">iOS 17+ · Honda CB350 / H'ness / CB350RS</span>
+      </div>
+      <h1>CB350 Companion for iPhone</h1>
+      <p class="subtitle">
+        Automatic Ignition-ON GPS ride tracking, Apple Fitness-style rings, price-first fuel &amp; mileage analytics, and a parked-bike finder for <code>HONDA BTU</code> motorcycles — 100% local on-device with zero servers or accounts.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="sidestore://source?url=https://tripathyprateek.github.io/cb350-companion/apps.json">Add to SideStore</a>
+        <a class="btn btn-alt" href="altstore://source?url=https://tripathyprateek.github.io/cb350-companion/apps.json">Add to AltStore</a>
+        <a class="btn btn-secondary" href="https://github.com/tripathyprateek/cb350-companion/releases/download/v2.0.0/CB350Companion-v2.0.0.ipa">Download <code>.ipa</code></a>
+        <a class="btn btn-secondary" href="https://github.com/tripathyprateek/cb350-companion/blob/main/AGENTS.md">AI Setup Guide (AGENTS.md)</a>
+      </div>
+      <div class="meta-row">
+        <span class="pill">Read-Only BLE Default</span>
+        <span class="pill">DFU Hard-Blocked</span>
+        <span class="pill">Apple Maps Default</span>
+        <span class="pill">Optional ₹0 Google Maps</span>
+        <span class="pill">Keychain SOS &amp; ICE</span>
+        <span class="pill">Free Apple ID Ready</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>What's Inside</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 class="accent-move">Auto-Start Rides</h3>
+          <p>CoreBluetooth state restoration wakes the app on Ignition ON and records GPS + barometer telemetry with motion-guarded disconnects.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-exercise">Fitness Rings &amp; Charts</h3>
+          <p>Track weekly riding goals, distance, duration, streaks, speed curves, and clipped elevation profiles at a glance.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-stand">Parked Bike Hero Card</h3>
+          <p>Saves your parked GPS pin automatically when Ignition turns OFF, with quick walking directions and WhatsApp/Email live location share.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-move">Price-First Fuel &amp; Mileage</h3>
+          <p>Remembers your last ₹/L rate so logging is one tap. Calculates rolling km/L and ₹/km from partial fills and exact full-cycle mileage.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-exercise">Apple or Google Maps</h3>
+          <p>Apple Maps works immediately with zero API key. Shared builds leave <code>GMS_API_KEY</code> blank for security. You can paste your own restricted Google Maps key in <strong>Garage → Maps Engine</strong>.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-stand">Backup, Posters &amp; Switches</h3>
+          <p>Share clean route silhouette posters, migrate phones via JSON backup &amp; restore, and opt into experimental button-only handlebar switches.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-move">Riding Profile &amp; Avatar</h3>
+          <p>100% on-device Smoothness Score, Traffic Index, and Curviness with editable City/Highway speed targets and a deterministic Rider Avatar poster badge — no paid Google Roads API needed.</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-exercise">Emergency SOS &amp; ICE</h3>
+          <p>Keychain-encrypted Medical Card and up to 5 ICE contacts with 1-tap <code>112</code>, SMS, or WhatsApp SOS plus an optional 30s audible bystander fall alarm (excluded from backups).</p>
+        </article>
+        <article class="card">
+          <h3 class="accent-stand">GPX Route Import</h3>
+          <p>Import <code>.gpx</code> tracks for weekend group rides, preview the route and elevation profile offline, and open multi-waypoint navigation in Google Maps.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick 3-Step Install</h2>
+      <div class="steps">
+        <article class="card">
+          <span class="step-num accent-move">1</span>
+          <h3>Add to SideStore (Recommended)</h3>
+          <p>Tap <strong>Add to SideStore</strong> above for wireless 7-day auto-refresh without a computer. AltStore and Sideloadly also work.</p>
+        </article>
+        <article class="card">
+          <span class="step-num accent-exercise">2</span>
+          <h3>Enable Developer Mode</h3>
+          <p>Turn on <strong>Settings → Privacy &amp; Security → Developer Mode</strong>. Trust your developer certificate. You must set Location to <strong>Always</strong> with <strong>Precise</strong> ON. Allow Bluetooth access.</p>
+        </article>
+        <article class="card">
+          <span class="step-num accent-stand">3</span>
+          <h3>Pair &amp; Auto-Start</h3>
+          <p>Hold <code>SEL + SET</code> on the meter to reset Bluetooth. Pair your bike inside <strong>Garage</strong>. Leave the app in the background. You can also add a <code>Start CB350 Ride</code> Shortcut.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Honest Limitations</h2>
+      <div class="card">
+        <ul class="limitations">
+          <li><strong>No ECU telemetry over Bluetooth:</strong> Honda's <code>HONDA BTU</code> does not send speed, odometer, RPM, or fuel level over Bluetooth. Distance, speed, and elevation use iPhone GPS + barometer.</li>
+          <li><strong>7-day Free Apple ID expiry:</strong> Sideloaded apps require re-signing every 7 days (automated wirelessly by SideStore). Your saved rides and fuel logs stay intact.</li>
+          <li><strong>Static Lock Screen widgets:</strong> Live-updating static widgets require App Groups (paid Apple Developer account). Dynamic Island Live Activities and tap-to-open deep links work fully.</li>
+          <li><strong>Do not force-quit:</strong> Leave CB350 Companion in the background so iOS keeps automatic Ignition-ON Bluetooth wake active. Swiping the app closed disables background wake until you open it again.</li>
+          <li><strong>Optional Shortcuts backup:</strong> Add a 1-minute Shortcuts automation running <code>Start CB350 Ride</code>. Generic BLE devices like <code>HONDA BTU</code> often do not auto-connect after a force-quit. Use a helmet intercom trigger, Action Button shortcut, or <code>Open App</code> automation instead.</li>
+          <li><strong>Why Apple Maps is default:</strong> An <code>.ipa</code> is a ZIP file and sideloading changes the Bundle ID. The shared build keeps <code>GMS_API_KEY</code> blank so zero keys leak. You can add your own Bundle-ID-restricted key in <strong>Garage → Maps Engine</strong>.</li>
+          <li><strong>Fall Alarm (Beta) vs. iOS Crash Detection:</strong> The optional alarm detects &gt;4.5G impact and 30s stillness during active rides. It opens a 30s audible SOS screen for bystanders. Third-party apps cannot auto-call emergency services silently. Keep Apple's native <strong>Crash Detection</strong> and <strong>Medical ID</strong> enabled in Settings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>CB350 Companion · Local-first · Zero telemetry</span>
+      <span>
+        <a href="https://github.com/tripathyprateek/cb350-companion/blob/main/README.md">Docs</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/tripathyprateek/cb350-companion/blob/main/AGENTS.md">AI Setup Guide</a>
+        &nbsp;·&nbsp;
+        <a href="apps.json">apps.json</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
