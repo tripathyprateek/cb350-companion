@@ -33,7 +33,7 @@ A privacy-first, zero-server iOS 17+ ride logger, fuel analytics tracker, and pa
 ## How It Works (Architecture & Privacy)
 
 - **100% Local On-Device Storage:** All rides, GPS tracks, fuel logs, and settings stay in SwiftData on your iPhone. There are **no accounts, no mandatory cloud sync, no ads, and no personal-data backend servers**.
-- **Strictly Read-Only `HONDA BTU` BLE by Default:** Reads only standard Device Information (`0x180A`) and Battery (`0x180F`) services. Zero GATT writes occur unless you explicitly enable the experimental Handlebar Switches feature.
+- **Strictly Read-Only `HONDA BTU` BLE by Default:** Lists the module's Bluetooth services and reads the characteristics it marks as readable, including Device Information (`0x180A`) and Battery (`0x180F`), for the on-device GATT Inspector. Firmware-update services are never touched. Zero GATT writes occur unless you explicitly enable the experimental Handlebar Switches feature.
 - **DFU Hard-Blocked:** Firmware-update services (`0xFE59`, `8EC90001-F315-4F60-9FB8-838830DAEA50`, and `0EA1BD92-5C48-41AD-9B8F-70DA1BD08F35`) and DFU command byte `0x0B` are hard-blocked inside the app's protocol safety layer.
 
 ### Privacy & Optional Anonymous Diagnostics
