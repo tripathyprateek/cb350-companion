@@ -18,6 +18,14 @@
       "category": "navigation",
       "versions": [
         {
+          "version": "2.1.0",
+          "date": "2026-12-26",
+          "localizedDescription": "CB350 Companion v2.1.0: BLE-only auto-start with stationary Armed standby, persistent Lock Screen & Dynamic Island Live Activities, opt-in Bike LCD turn-by-turn arrows, route weather safety advisory (Google Maps key required), and Battery & Power Diagnostics with background battery optimizations.",
+          "downloadURL": "https://github.com/tripathyprateek/cb350-companion/releases/download/v2.1.0/CB350Companion-v2.1.0.ipa",
+          "size": 12491001,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.0.0",
           "date": "2026-12-23",
           "localizedDescription": "CB350 Companion v2.0.0: Read-only HONDA BTU auto ride tracking, Apple Fitness rings, price-first fuel & mileage analytics, Apple Maps default with optional in-app Google Maps SDK key, backup/restore, and opt-in experimental handlebar switch support.",

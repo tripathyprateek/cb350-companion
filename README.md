@@ -22,6 +22,14 @@ A privacy-first, zero-server iOS 17+ ride logger, fuel analytics tracker, and pa
 - **Full Backup & Restore:** Export and restore all bikes, rides, GPS tracks, fuel fill-ups, and preferences as a single local JSON backup file (`CB350BackupArchive`). Keychain secrets, API keys, and Emergency ICE/Medical Card entries are strictly excluded.
 - **Opt-In Experimental Handlebar Switches:** Disabled by default. Power users can opt into ScooterLink-style button-only `HONDA BTU` authentication to read handlebar switch presses (no TFT screen writes, DFU hard-blocked).
 
+### New in v2.1.0
+
+- **BLE-Only Auto-Start & Stationary Armed Standby:** Rides start strictly on `HONDA BTU` Bluetooth connection and real movement, eliminating false motion-sensor and stationary key-ON ghost rides.
+- **Cleaner Lock Screen & Dynamic Island Live Activities:** One persistent ride banner updates in place, freezes cleanly on `Bike Off · Saving` / `Ride Ended`, and removes duplicate ignition-ON alerts.
+- **Opt-In Bike LCD Turn-by-Turn Arrows:** Disabled by default. Riders who enable experimental `HONDA BTU` authentication in **Garage → Honda Bluetooth Module** can project turn arrows on supported monochrome LCD meters (DFU remains hard-blocked).
+- **Route Weather Safety Advisory:** Shows a one-line safety notice during active caution, warning, or severe weather when you add your own Google Maps API key (zero third-party weather APIs).
+- **Battery & Power Diagnostics + Background Optimizations:** Cuts background GPS, sensor, BLE, disk `fsync`, Live Activity, map GPU, and SDK overhead, and adds an on-device diagnostics screen with MetricKit reporting and shareable dumps.
+
 ### New in V3
 
 - **Riding Profile & Deterministic Rider Avatar:** 100% on-device telemetry analysis computing your **Smoothness Score**, **Traffic Index**, and **Curviness** directly from local GPS tracks. Customize **City (`30–80 km/h`)** and **Highway (`60–130 km/h`)** speed targets in **Garage → Goals, Service & Settings**, and showcase your deterministic Rider Avatar badge on Ride Posters — no paid Google Roads API required.
