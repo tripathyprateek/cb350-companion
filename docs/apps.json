@@ -18,6 +18,14 @@
       "category": "navigation",
       "versions": [
         {
+          "version": "2.2.0",
+          "date": "2027-01-02",
+          "localizedDescription": "CB350 Companion v2.2.0: Adds Continuum / Metro design system with sharp 0 pt panels and 21 switchable accent swatches in Garage → Appearance, plus calibrated Bike Odometer reading in Garage → Goals, Service & Settings and the Summary Odometer tile.",
+          "downloadURL": "https://github.com/tripathyprateek/cb350-companion/releases/download/v2.2.0/CB350Companion-v2.2.0.ipa",
+          "size": 11202433,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.1.1",
           "date": "2026-12-29",
           "localizedDescription": "CB350 Companion v2.1.1: Locks iPhone orientation to portrait, targets iPhone-only layout, fixes landscape-to-portrait horizontal shifting across maps, scroll views, ride detail speed bars, and fuel charts, and shrinks the IPA by ~1.3 MB.",

@@ -22,6 +22,11 @@ A privacy-first, zero-server iOS 17+ ride logger, fuel analytics tracker, and pa
 - **Full Backup & Restore:** Export and restore all bikes, rides, GPS tracks, fuel fill-ups, and preferences as a single local JSON backup file (`CB350BackupArchive`). Keychain secrets, API keys, and Emergency ICE/Medical Card entries are strictly excluded.
 - **Opt-In Experimental Handlebar Switches:** Disabled by default. Power users can opt into ScooterLink-style button-only `HONDA BTU` authentication to read handlebar switch presses (no TFT screen writes, DFU hard-blocked).
 
+### New in v2.2.0
+
+- **Continuum / Metro Theme & 21 Accent Swatches:** Sharp `0 pt` square panels, Metro Light headings, pure black/white surfaces, and 21 switchable accent colors in **Garage → Appearance**.
+- **Calibrated Bike Odometer Tile:** Set your current bike odometer reading in **Garage → Goals, Service & Settings** and view live total bike mileage on **Summary** (baseline plus GPS rides recorded since calibration).
+
 ### New in v2.1.0
 
 - **BLE-Only Auto-Start & Stationary Armed Standby:** Rides start strictly on `HONDA BTU` Bluetooth connection and real movement, eliminating false motion-sensor and stationary key-ON ghost rides.
